@@ -78,8 +78,8 @@ body {
 
 /* Full logo wrapper */
 .heroLogoWrap {
-  width: 200px;
-  height: 80px;
+  width: 230px;   /* bigger wrapper instead of scaling image */
+  height: 95px;
   overflow: hidden;
 
   display: flex;
@@ -87,14 +87,16 @@ body {
   justify-content: center;
 }
 
+
 /* Full logo image */
 .heroFullLogo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.4);
-  filter: drop-shadow(0px 10px 18px rgba(0, 0, 0, 0.25));
+  object-fit: cover;  /* keeps zoom look */
+  transform: none;    /* ✅ no blur */
 }
+
+
 
 /* Text under logo */
 .heroTextWrap {
@@ -122,8 +124,8 @@ body {
 /* Responsive sizes */
 @media (min-width: 640px) {
   .heroLogoWrap {
-    width: 280px;
-    height: 110px;
+    width: 300px;
+    height: 120px;
   }
 
   .heroHeading {
@@ -137,8 +139,8 @@ body {
 
 @media (min-width: 768px) {
   .heroLogoWrap {
-    width: 360px;
-    height: 140px;
+    width: 380px;
+    height: 150px;
   }
 
   .heroHeading {
@@ -152,8 +154,8 @@ body {
 
 @media (min-width: 1024px) {
   .heroLogoWrap {
-    width: 440px;
-    height: 170px;
+    width: 460px;
+    height: 180px;
   }
 
   .heroHeading {
@@ -178,4 +180,83 @@ body {
   opacity: 0;
   transform: translateY(40px);
   will-change: transform, opacity;
+}
+
+/* ===== Marquee Section (Scrolling Loop) ===== */
+.marqueeSection {
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  padding: 22px 0;
+}
+
+.marqueeWrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove 12s linear infinite;
+}
+
+.marqueeItem {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+
+  gap: 28px;
+  padding-right: 28px;
+}
+
+/* Each word inside marquee */
+.marqueeWord {
+  display: inline-block;
+}
+
+/* Dot separator */
+.marqueeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.9;
+  display: inline-block;
+}
+
+/* Smooth loop */
+@keyframes marqueeMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .marqueeSection {
+    padding: 16px 0;
+  }
+
+  .marqueeItem {
+    font-size: 18px;
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .marqueeDot {
+    width: 6px;
+    height: 6px;
+  }
 }

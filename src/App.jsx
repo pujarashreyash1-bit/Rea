@@ -10,13 +10,12 @@ export default function App() {
   const logoRef = useRef(null);
   const textRef = useRef(null);
 
-  // ✅ Smooth Hero animation (FullLogo + Text)
+  // Smooth Hero animation (FullLogo + Text)
   useLayoutEffect(() => {
     if (loading) return;
 
     const tl = gsap.timeline({ delay: 0.15 });
 
-    // Initial state (prevents flash + smooth entry)
     gsap.set([logoRef.current, textRef.current], {
       opacity: 0,
       y: 40,
@@ -30,7 +29,6 @@ export default function App() {
       scale: 0.98,
     });
 
-    // Smooth animation
     tl.to(logoRef.current, {
       opacity: 1,
       y: 0,
@@ -79,6 +77,49 @@ export default function App() {
                 Are you an Amdawadi? Then you’re at the right place. Discover
                 the vibrant culture, heritage, and innovation of Ahmedabad.
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ✅ MARQUEE SECTION (Scrolling Loop) */}
+        <section className="marqueeSection">
+          <div className="marqueeWrap">
+            <div className="marqueeTrack">
+              {/* Set 1 */}
+              <div className="marqueeItem">
+                <span className="marqueeWord">Influencer Marketing</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Social Media</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Brand Collabs</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Content Strategy</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Events</span>
+                <span className="marqueeDot"></span>
+              </div>
+
+              {/* Set 2 (duplicate for perfect loop) */}
+              <div className="marqueeItem">
+                <span className="marqueeWord">Influencer Marketing</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Social Media</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Brand Collabs</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Content Strategy</span>
+                <span className="marqueeDot"></span>
+
+                <span className="marqueeWord">Events</span>
+                <span className="marqueeDot"></span>
+              </div>
             </div>
           </div>
         </section>
